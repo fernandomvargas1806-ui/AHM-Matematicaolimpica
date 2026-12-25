@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<style>
+  .borda4{text-align:center; background: black; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px;}
+  .teoria { max-width: 900px; margin: 30px auto; padding: 20px; background: black; color: #e0e0e0;
+            border-radius: 12px; font-family: "Urbanist", sans-serif; line-height: 1.7; }
+  .teoria h3, .teoria h4 { color: orange; margin: 0 0 10px; }
+  .teoria p { margin: 0 0 15px; }
+  .teoria .borda2 { background: orangered; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px; }
+  .teoria .borda3 { border: 6px solid orange; border-radius: 10px; padding: 16px; margin: 20px; text-align: justify; }
+  .teoria .table1 { overflow-x: auto; margin: 20px 0; }
+  .teoria table { margin: 0 auto; border-collapse: collapse; min-width: 50%; }
+  .teoria th { border: 1px solid orange; padding: 8px 16px; }
+  .teoria p { text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5; }
+  .teoria h3, .teoria h4 { margin: 10px 0 6px; }
+  .teoria .borda2, .teoria .borda3 { margin: 12px 0; }
+  .teoria .table1 { margin: 8px 0; }
+  .teoria mjx-container[display="true"] { margin: 6px 0 !important; text-indent: 0; }
+  .teoria th { text-indent: 0; padding: 4px 16px; }
+  .teoria .qed { text-align: right; font-size: 24px; margin: 0; }
+</style>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<article class="teoria">
+
+<div style="margin: 20px;">
+
+ <h3 class="borda4"; style="font-size: 20px">CONTAGEM DUPLA</h3>
+
+ 
+ 
+    <p style="text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5;font-size: 16px">Contagem dupla é uma técnica matemática que envolve a forma de contar o mesmo elemento de duas formas distintas. Em termos matemáticos, podemos expressar sua definição como visto abaixo:</p>
+    
+<div class="borda3">
+    <h4>Definição</h4>
+    <p>Seja um conjunto \(S\) e duas funções de contagem \(f_1\) e \(f_2\) que mapeiam elementos de \(S\) para números inteiros não negativos. A contagem dupla ocorre quando existe uma correspondência entre os elementos de \(S\) contados por \(f_1\) e aqueles contados por \(f_2\), de modo que:</p>
+    <p >$$\sum_{x \in S} f_1(x) = \sum_{x \in S} f_2(x)$$</p>
+    </div> 
+    <p>Como forma de entender melhor essa técnica foram separados alguns exemplos olímpicos aos atletas:</p> 
+</div> 
+
+<div class="borda3">
+    <h3 class="diminution"><b>EXEMPLO 1-(AIME-1993)</b> </h3>
+    <p>A fórmula de Euler afirma que, para um poliedro convexo com \(V\) vértices , \(E\) arestas e \(F\) faces , \(V-E+F=2\). Um poliedro convexo específico possui 32 faces, cada uma delas sendo um triângulo ou um pentágono . Em cada um de seus \(V\) vértices, \(T\) faces triangulares e \(P\) faces pentagonais se encontram. Qual é o valor de \(100P+10T+V\) ?</p>
+    <h3 class="diminution"><b>SOLUÇÃO</b> </h3>
+    <p> Seja t e p, respectivamente, o número de faces triangulares e pentagonais. Nessa perspectiva, podemos escrever \(t+p=32 \text{ (i)}\) e ,por sua vez,  cada face triangular tem 3 arestas e cada face pentagonal tem 5 arestas o número total de arestas fará \(\frac{3t+5p}{2}=E \implies 3t+5p=2E\). Pela Relação de Euler,sabemos que \(E=V+30\) e cada vértice tem 4 arestas em comum, logo \(E=\frac{4V}{2}=2V\) implicará, substituindo em \(E=V+30\),  \(V=30\) e \(E=60\). Continuamente, visto que \(3t+5p=2E \implies 3t+5p=120\ \text{ (ii)}\), resolvendo as equações (i) e (ii), obtemos \(t=20\) e \(p=12\). Em contrapartida, é fácil de verificar que na ligação dos vértices existem 2 faces triangulares e 2 faces pentagonais ao redor do ponto de modo que haja T+P=4 arestas (Fica a cargo do leitor provar que só existe  T=P=2 para a solução). Portanto, concluímos que $$100P+10T+V = 100(2)+10(2)+30 = 200+20+30 = 250.$$</p>
+
+</div>
+
+<div style="margin: 20px;">
+    <p>O exemplo a seguir utiliza tabela para ilustrar a técnica de contagem dupla:</p> 
+</div> 
+
+<div class="borda3">
+    <h3 class="diminution"><b>EXEMPLO 2-(OBM-1992)</b> </h3>
+    <p>Em um torneio de xadrez, cada participante joga com cada um dos outros. Uma vitória vale 1 ponto, um empate vale \(\frac{1}{2}\) ponto e uma derrota vale 0 ponto. Cada jogador ganhou a mesma quantidade de pontos contra homens e contra mulheres. Prove que a quantidade de participantes do torneio é um quadrado perfeito.</p>
+    <h3 class="diminution"><b>SOLUÇÃO:</b> </h3>
+    <p>Seja h a quantidade de homens e m a quantidade de mulheres. Em cada jogo a soma dos pontos dos oponentes é 1. Denotando x uma pontuação de um homem contra todas as mulheres, temos a tabela abaixo:</p>
+
+    <div class="table1">
+     <table>
+        <tr>
+            <th ></th>
+            <th  class="text-align: center;">Homens</th>
+            <th>Mulheres</th>
+        </tr>
+        <tr> 
+            
+            <th >Homens</th>
+            <th>$$\binom{h}{2}$$</th>
+            <th>$$x$$</th>
+        </tr>
+           <tr> 
+            <th>Mulheres</th>
+            <th>$$hm-x$$</th>
+            <th>$$\binom{m}{2}$$</th>
+        </tr>
+    </table>
+    </div>
+
+    <p>Se \(hm-x = \binom{m}{2}\) e \(\binom{h}{2}=x\), somando as equações, obtemos $$\binom{h}{2} + \binom{m}{2} = hm \Rightarrow h^2-2hm+m^2=h+m \Rightarrow (h-m)^2=h+m \Rightarrow h+m=(h-m)^2$$</p>
+    <p>Portanto, a quantidade de participantes do torneio é um quadrado perfeito.</p>
+    <p class="qed">&#9633;</p>
+</div>
+
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="secao-sobre">
+  <div class="border">
+    <h2 class="title">{{ titulo }}</h2>
+    {% for tipo, itens in resultados|groupby("tipo") %}
+      <h3 class="titlecont">{{ tipo }}</h3>
+      {% for item in itens %}
+        <a class="cartao" href="{{ item.url }}">
+          <strong>{{ item.titulo }}</strong>
+          <span>{{ item.topico }}</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      <p>Nenhum material encontrado.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

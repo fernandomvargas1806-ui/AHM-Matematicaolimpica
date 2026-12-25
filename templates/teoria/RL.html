@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<style>
+  .borda4{text-align:center; background: black; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px;}
+  .teoria { max-width: 900px; margin: 30px auto; padding: 20px; background: black; color: #e0e0e0;
+            border-radius: 12px; font-family: "Urbanist", sans-serif; line-height: 1.7; }
+  .teoria h3, .teoria h4 { color: orange; margin: 0 0 10px; }
+  .teoria p { margin: 0 0 15px; }
+  .teoria .borda2 { background: orangered; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px; }
+  .teoria .borda3 { border: 6px solid orange; border-radius: 10px; padding: 16px; margin: 20px; text-align: justify; }
+  .teoria .table1 { overflow-x: auto; margin: 20px 0; }
+  .teoria table { margin: 0 auto; border-collapse: collapse; min-width: 50%; }
+  .teoria th { border: 1px solid orange; padding: 8px 16px; }
+  .teoria p { text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5; }
+  .teoria h3, .teoria h4 { margin: 10px 0 6px; }
+  .teoria .borda2, .teoria .borda3 { margin: 12px 0; }
+  .teoria .table1 { margin: 8px 0; }
+  .teoria mjx-container[display="true"] { margin: 6px 0 !important; text-indent: 0; }
+  .teoria th { text-indent: 0; padding: 4px 16px; }
+  .teoria .qed { text-align: right; font-size: 24px; margin: 0; }
+</style>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<article class="teoria">
+
+<div style="margin: 20px;">
+
+ <h3 class="borda4"; style="font-size: 20px">REGRA DE LEIBNIZ</h3>
+
+ 
+ 
+    <p style="text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5;font-size: 16px">A regra de Leibniz é uma fórmula utilizada no cálculo diferencial para encontrar a derivada de um produto de funções de ordem \(n\). Sua definição é dada por:</p>
+    
+<div class="borda3">
+    <h4>Teorema:</h4>
+    <p>Sejam \(f\) e \(g\) funções diferenciáveis. A regra de Leibniz afirma que:</p>
+    <p >$$\frac{d^n}{dx^n}(f(x)g(x)) = \sum_{k=0}^n \binom{n}{k} \frac{d^{n-k}}{dx^{n-k}}(f(x)) \frac{d^k}{dx^k}(g(x))$$</p>
+    <p>isto é, a derivada de ordem \(n\) do produto de duas funções é a soma dos produtos das derivadas de ordem \(k\) e \(n-k\) dessas funções.</p>
+    <h4>Demonstração:</h4>
+    <p>Por indução finita, vale que:</p>
+    <p >(i) Caso base: Se n=1, então $$\frac{d}{dx}(f(x)g(x)) = f'(x)g(x) + f(x)g'(x)$$</p>
+    <p >(ii) Hipótese de indução: Supomos que a fórmula seja verdadeira para um inteiro \(n \geq 1\) qualquer:
+    $$\frac{d^{n}}{dx^{n}}(f(x)g(x))=\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))$$</p>
+    <p>(iii)Passo de indução: </p>
+    <p>Derivando ambos os lados da hipótese de indução em relação a \(x\):
+$$\frac{d^{n+1}}{dx^{n+1}}(f(x)g(x))=\frac{d}{dx}\left[\frac{d^{n}}{dx^{n}}(f(x)g(x))\right]=\frac{d}{dx}\left[\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))\right]$$
+Pela linearidade da derivada e pela regra do produto aplicada a cada termo do somatório:
+$$=\sum _{k=0}^{n}{n \choose k}\left[\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k+1}}{dx^{k+1}}(g(x))\right]$$
+Separamos em dois somatórios distintos:
+$$=\sum _{k=0}^{n}{n \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k+1}}{dx^{k+1}}(g(x))$$
+No segundo somatório, fazemos a mudança de índice \(j = k + 1\) (logo, \(k = j - 1\), e quando \(k\) vai de \(0\) a \(n\), \(j\) vai de \(1\) a \(n+1\)):
+$$=\sum _{k=0}^{n}{n \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\sum _{j=1}^{n+1}{n \choose j-1}\frac{d^{n+1-j}}{dx^{n+1-j}}(f(x))\frac{d^{j}}{dx^{j}}(g(x))$$
+Renomeando o índice mudo \(j\) de volta para \(k\) no segundo somatório e isolando os termos extremos (\(k = 0\) no primeiro e \(k = n+1\) no segundo):
+$$={n \choose 0}\frac{d^{n+1}}{dx^{n+1}}(f(x))g(x)+\sum _{k=1}^{n}\left[{n \choose k}+{n \choose k-1}\right]\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+{n \choose n}f(x)\frac{d^{n+1}}{dx^{n+1}}(g(x))$$
+Aplicamos a Relação de Stifel \(\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}\) e usamos o fato de que \(\binom{n}{0} = \binom{n+1}{0} = 1\) e \(\binom{n}{n} = \binom{n+1}{n+1} = 1\):
+$${n+1 \choose 0}\frac{d^{n+1}}{dx^{n+1}}(f(x))\frac{d^{0}}{dx^{0}}(g(x))+\sum _{k=1}^{n}{n+1 \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+{n+1 \choose n+1}\frac{d^{0}}{dx^{0}}(f(x))\frac{d^{n+1}}{dx^{n+1}}(g(x))$$
+Reagrupando todos os termos em um único somatório de \(k = 0\) até \(n+1\), concluímos a demonstração:
+$$\frac{d^{n+1}}{dx^{n+1}}(f(x)g(x))=\sum _{k=0}^{n+1}{n+1 \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))$$</p>
+      <p class="qed">&#9633;</p>
+    </div> 
+    <p>Vejamos dois exemplos abaixo:</p> 
+</div> 
+
+<div class="borda3">
+    <h3 class="diminution"><b>(HMMT-Harvard-MIT Mathematics Tournament)</b> </h3>
+    <p> Qual é o valor da \(99ª\) derivada de \(f(x) = x\cos x\) em \(x = 0\)?</p>
+    <h3 class="diminution"><b>SOLUÇÃO</b> </h3>
+    <p>Seja \(f(x) = x\) e \(g(x) = \cos x\). Pela Regra de Leibniz, temos:</p>
+        <p>$$\frac{d^n}{dx^n}(f(x)g(x)) = \sum_{k=0}^n \binom{n}{k} \frac{d^{n-k}}{dx^{n-k}}(f(x)) \frac{d^k}{dx^k}(g(x)) \implies$$  $$\implies \frac{d^{99}}{dx^{99}}(f(x)g(x)) = \sum_{k=0}^{99} \binom{99}{k} \frac{d^{99-k}}{dx^{99-k}}(f(x)) \frac{d^k}{dx^k}(g(x))$$</p>
+    <p>A partir de n-k=2 todos os termos serão nulos, pois a partir de \(\frac{d^2}{dx^2} f(x)\)= 0. Dessa forma, vale que  </p>
+    <p> $$\frac{d^{99}}{dx^{99}}(f(x)g(x)) = \sum_{k=0}^{99} \binom{99}{k} \frac{d^{99-k}}{dx^{99-k}}(f(x)) \frac{d^k}{dx^k}g(x)$$ $$\implies \frac{d^{99}}{dx^{99}}(f(x)g(x)) = x (cos x)^{(n)}+n(cos x)^{(n-1)}\implies $$ $$\implies\frac{d^{99}}{dx^{99}}(f(0)g(0))= 0 \cdot (\cos 0)^{(99)} + 99 \cdot 1 \cdot (\cos 0)^{(98)} = -99$$</p>
+</div>
+
+
+</article>
+{% endblock %}

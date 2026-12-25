@@ -1,0 +1,340 @@
+/* Configuração geral e fundo quadriculado */
+body {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, #e3e8ef 1px, transparent 1px),
+    linear-gradient(to bottom, #e3e8ef 1px, transparent 1px);
+  background-size: 24px 24px;
+  margin: 0;
+  padding-bottom: 90px; /* Evita que o rodapé fixo cubra o conteúdo */
+  font-family: "Agrave Pro", cursive;
+}
+
+/* --- MENU SUPERIOR EM DUAS LINHAS --- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  border-bottom: 5px solid;
+  border-image: linear-gradient(to right, red, orange) 1;
+  padding: 12px 32px;
+  gap: 12px;
+}
+
+/* Segunda linha (Busca, Links e Redes) */
+.menu-linha-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid #222;
+  padding-top: 12px;
+}
+
+/* Barra de busca */
+.busca {
+  display: flex;
+  align-items: center;
+  background-color: #111;
+  border: 2px solid orange;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.busca input {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  color: white;
+  font-family: "Urbanist", sans-serif;
+  outline: none;
+}
+
+.busca input::placeholder {
+  color: #777;
+}
+
+.busca button {
+  background-color: orange;
+  border: none;
+  padding: 8px 16px;
+  color: black;
+  cursor: pointer;
+  height: 50px;
+}
+
+/* Links de navegação com espaçamento e linhas verticais entre eles */
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Urbanist", sans-serif;
+  align-items: center;
+}
+
+.nav-links li {
+  padding: 0 20px;
+  border-right: 1px solid #333;
+}
+
+.nav-links li:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.nav-links li:first-child {
+  padding-left: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #d1d5db;
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.ativo {
+  color: orange;
+}
+
+.nav-links a.ativo {
+  position: relative;
+}
+
+.nav-links a.ativo::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: orange;
+}
+
+/* Redes sociais (Rodapé) */
+.redes-sociais {
+  display: flex;
+  gap: 16px;
+}
+
+.redes-sociais a {
+  color: white;
+  font-size: 18px;
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.redes-sociais a:hover {
+  color: orange;
+  transform: scale(1.1);
+}
+
+/* --- RODAPÉ FIXO --- */
+.rodape {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background-color: black;
+  color: #d1d5db;
+  border-top: 5px solid;
+  border-image: linear-gradient(to right, red, orange) 1;
+  z-index: 1000;
+}
+
+.rodape-esquerda, .rodape-direita {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.divisor-vertical {
+  width: 1px;
+  height: 18px;
+  background-color: #444;
+}
+
+.destaque-laranja {
+  color: orange;
+}
+
+.pi-fundo-rodape {
+  font-size: 24px;
+  color: orange;
+  font-weight: bold;
+  line-height: 1;
+  user-select: none;
+}
+
+/* --- SEÇÃO SOBRE (FOTO À ESQUERDA + CAIXA NA DIREITA) --- */
+.secao-sobre {
+  display: flex;                 /* ADICIONADO: Coloca os filhos lado a lado */
+  align-items: flex-start;       /* Alinha a foto com o topo da caixa de texto */
+  justify-content: center;
+  gap: 40px;                     /* Espaço entre a foto e a caixa */
+  padding: 40px 32px;
+  max-width: 1250px;
+  margin: 0 auto;
+  flex-wrap: wrap;  
+  flex-direction: row-reverse;             
+}
+
+/* Caixa preta com borda laranja (Direita) */
+.border {
+  flex: 1;                       /* Faz a caixa ocupar o restante do espaço */
+  min-width: 320px;
+  max-width: 750px;
+  border: 4px solid orange;
+  border-radius: 12px;
+  padding: 28px 32px;
+  background-color: black;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  margin: 0;                     /* Removidas margens manuais antigas */
+}
+
+/* Títulos dentro da caixa */
+.title {
+  font-size: 26px;
+  color: orange;
+  text-align: center;
+  font-family: "Urbanist", sans-serif;
+  background-color: black;
+  border: 3px solid orange;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 0 0 20px 0;
+}
+
+.border .title:not(:first-child) {
+  margin-top: 32px;
+}
+
+/* Parágrafos dentro da caixa */
+.border p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: orange;
+  text-align: justify;
+  font-family: "Urbanist", sans-serif;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Estilo da citação do autor */
+.citacao {
+  display: block;
+  font-style: italic;
+  font-size: 15px;
+  color: #ffd580;
+  border-left: 3px solid orange;
+  padding-left: 14px;
+}
+
+/* Contêiner da foto redonda (Esquerda) */
+.container-foto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;               /* Impede que a foto mude de tamanho */
+}
+
+.foto-perfil {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid orange;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Legenda da foto */
+.legenda-autor {
+  background-color: black;
+  color: orange;
+  border: 2px solid orange;
+  border-radius: 8px;
+  padding: 8px 16px;
+  text-align: center;
+  font-family: "Urbanist", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.legenda-autor small {
+  color: #d1d5db;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+.containercont {
+  display: flex;
+  flex-direction: column;
+  justify-content: right;
+  align-items: right;
+  gap: 20px;
+  flex-shrink: 0;               /* Impede que a foto mude de tamanho */
+}
+
+
+.fotologocont {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid orange;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.titlecont{
+  color:orange;
+  font-family: "Urbanist", sans-serif;
+}
+
+.secao-cont {
+  display: flex;                 /* ADICIONADO: Coloca os filhos lado a lado */
+  align-items: flex-start;       /* Alinha a foto com o topo da caixa de texto */
+  justify-content: center;
+  gap: 30px;                     /* Espaço entre a foto e a caixa */
+  max-width: 500px;
+  margin: 0 auto;
+  flex-wrap: wrap;  
+  flex-direction: row-reverse;             
+}
+
+/* --- LISTA DE TÓPICOS E RESULTADOS DA BUSCA --- */
+.topicos { font-family: "Urbanist", sans-serif; line-height: 2; }
+.topicos li { color: orange; }
+.topicos a { color: white; text-decoration: none; }
+.topicos a:hover { color: orange; }
+
+.cartao {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 2px solid orange;
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-family: "Urbanist", sans-serif;
+}
+.cartao:hover { background-color: orange; color: black; }
+
+.diminution{ 
+  text-align: justify; 
+  font-size: 20px; 
+  color: orange;
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia AHM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Menu de navegação superior -->
+<header class="menu">
+    <div class="menu-linha-principal">
+        <!-- Barra de busca -->
+        <form class="busca" action="{{ url_for('buscar') }}" method="get">
+            <input type="search" name="q" value="{{ termo or '' }}" placeholder="Pesquisar conteúdos...">
+            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <!-- Navegação por links com espaçamento e divisores -->
+        <nav class="nav-links">
+            <ul>
+                <li><a href="{{ url_for('conteudos') }}" class="{{ 'ativo' if request.endpoint == 'conteudos' }}">Conteúdos Olímpicos</a></li>
+                <li><a href="{{ url_for('inicio') }}" class="{{ 'ativo' if request.endpoint == 'inicio' }}">Página inicial</a></li>
+                <li><a href="{{ url_for('simulados') }}" class="{{ 'ativo' if request.endpoint == 'simulados' }}">Simulados</a></li>
+                <li><a href="{{ url_for('exercicios') }}" class="{{ 'ativo' if request.endpoint == 'exercicios' }}">Exercícios</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="conteudo-principal">
+{% block conteudo %}{% endblock %}
+</main>
+
+<!-- Rodapé Fixo Inferior -->
+<footer class="rodape">
+    <div class="rodape-esquerda">
+        <span>Siga nossas redes sociais:</span>
+        <div class="divisor-vertical"></div>
+        <div class="redes-sociais">
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </div>
+    
+    <div class="rodape-direita">
+        <span class="slogan-rodape">Matemática Olímpica. <span class="destaque-laranja">Sempre mais longe.</span></span>
+        <div class="divisor-vertical"></div>
+        <span class="pi-fundo-rodape">&pi;</span>
+    </div>
+</footer>
+
+</body>
+</html>

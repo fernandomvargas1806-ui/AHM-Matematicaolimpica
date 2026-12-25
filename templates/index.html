@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="secao-sobre">
+       
+        <!-- 1. Foto de perfil na ESQUERDA -->
+        <div class="container-foto">  
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM" class="foto-perfil">
+            <span class="legenda-autor">Academia AHM<br><small>Marca</small></span>
+            <img src="{{ url_for('static', filename='Fotoperfil.jpeg') }}" alt="Foto de Fernando Meira" class="foto-perfil">
+            <span class="legenda-autor">Fernando Meira<br><small>Criador da Academia AHM</small></span>
+          
+            
+        </div> 
+        
+        <!-- 2. Caixa preta com os textos na DIREITA -->
+        <div class="border">
+            <h3 class="title">O que é a academia AHM?</h3>
+            <p>
+                A Academia AHM é um blog pessoal construído por Fernando Meira em homenagem à sua avó, Albion Helênica Meira. O projeto é voltado para estudantes interessados em matemática olímpica que enfrentam dificuldades para encontrar recursos de estudo acessíveis e de qualidade. O blog oferece uma ampla variedade de conteúdos, incluindo artigos, exercícios, simulados e dicas de estudo, todos desenhados para ajudar os aspirantes a aprimorar suas habilidades e se preparar para competições e exames. Desse modo, a Academia AHM busca ser um recurso valioso e especializado para quem deseja se destacar no universo da matemática olímpica.
+            </p>
+
+            <h3 class="title">Motivação da academia AHM</h3>
+            <p>
+                O autor do blog explica a motivação da academia AHM:
+                <br><br>
+                <span class="citacao">
+                   "Quando estava na escola, interessava-me muito por matemática olímpica e queria me destacar em competições. Contudo, devido a entraves institucionais e falhas das próprias organizadoras das olimpíadas, acabei não conquistando muitas medalhas. Além disso, durante a minha preparação, enfrentei grandes desafios para encontrar materiais adequados ao meu nível de estudo naquele momento: havia recursos na internet sem gabarito ou resolução comentada, e muitos simulados criados por bancas e projetos olímpicos não serviam para medir meu real desempenho naquela etapa. Depois de muita reflexão, decidi criar este blog para compartilhar minhas experiências e ajudar outros estudantes, oferecendo conteúdos organizados de acordo com o nível de dificuldade de cada um. Dessa forma, a motivação da Academia AHM é auxiliar os alunos a superarem esses obstáculos e alcançarem o sucesso na matemática olímpica."
+                </span>
+            </p>
+        </div>
+
+    </section>
+{% endblock %}
