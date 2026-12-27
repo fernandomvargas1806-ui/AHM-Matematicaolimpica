@@ -338,3 +338,39 @@ body {
   font-size: 20px; 
   color: orange;
 }
+
+/* --- CELULAR --- */
+@media (max-width: 700px) {
+  *, *::before, *::after { box-sizing: border-box; }
+  body { padding-bottom: 0; }
+
+  .menu { padding: 10px 12px; }
+  .menu-linha-principal { flex-direction: column; align-items: stretch; gap: 12px; border-top: 0; padding-top: 0; }
+  .caixa-busca, .busca { width: 100%; }
+  .busca input { flex: 1; min-width: 0; font-size: 16px; }
+  .busca button { height: 44px; }
+
+  .nav-links ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .nav-links li, .nav-links li:first-child, .nav-links li:last-child {
+    padding: 0; border: 1px solid #333; border-radius: 8px; text-align: center; }
+  .nav-links a { display: block; padding: 10px 4px; font-size: 15px; }
+  .nav-links a.ativo::after { display: none; }
+
+  .secao-sobre { flex-direction: column; align-items: stretch; gap: 20px; padding: 16px 12px; }
+  .border { flex: none; width: 100%; min-width: 0; padding: 18px 14px; }
+  .border p { text-align: left; font-size: 16px; }
+  .title { font-size: 21px; }
+  .foto-perfil { width: 160px; height: 160px; }
+  .cartao { flex-direction: column; gap: 4px; }
+
+  body .teoria { margin: 10px 8px; padding: 10px; }
+  .teoria > div { margin-left: 0 !important; margin-right: 0 !important; }
+  body .teoria .borda2, body .teoria .borda3 { margin: 12px 0; padding: 10px; border-width: 3px; }
+  .teoria p { text-align: left !important; text-indent: 0 !important; }
+  .teoria mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  body .teoria th { padding: 4px 6px; font-size: 13px; }
+
+  .rodape { position: static; flex-direction: column; gap: 12px; padding: 16px 12px; text-align: center; }
+  .rodape-esquerda, .rodape-direita { flex-wrap: wrap; justify-content: center; }
+  .rodape .divisor-vertical { display: none; }
+}
