@@ -13,26 +13,28 @@
 </head>
 <body>
 
-<!-- Menu de navegação superior -->
-<header class="menu">
-    <div class="menu-linha-principal">
-        <!-- Barra de busca -->
-        <form class="busca" action="{{ url_for('buscar') }}" method="get">
-            <input type="search" name="q" value="{{ termo or '' }}" placeholder="Pesquisar conteúdos...">
-            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
+<input type="checkbox" id="abrir-menu">
+<label for="abrir-menu" class="botao-menu" aria-label="Abrir ou fechar o menu"></label>
 
-        <!-- Navegação por links com espaçamento e divisores -->
-        <nav class="nav-links">
-            <ul>
-                <li><a href="{{ url_for('conteudos') }}" class="{{ 'ativo' if request.endpoint == 'conteudos' }}">Conteúdos Olímpicos</a></li>
-                <li><a href="{{ url_for('inicio') }}" class="{{ 'ativo' if request.endpoint == 'inicio' }}">Página inicial</a></li>
-                <li><a href="{{ url_for('simulados') }}" class="{{ 'ativo' if request.endpoint == 'simulados' }}">Simulados</a></li>
-                <li><a href="{{ url_for('exercicios') }}" class="{{ 'ativo' if request.endpoint == 'exercicios' }}">Exercícios</a></li>
-            </ul>
-        </nav>
+<!-- Barra lateral -->
+<aside class="lateral">
+    <div class="marca">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM">
+        <div><strong>Academia AHM</strong><small>Matemática Olímpica</small></div>
     </div>
-</header>
+
+    <form class="busca" action="{{ url_for('buscar') }}" method="get">
+        <button type="submit" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <input type="search" name="q" value="{{ termo or '' }}" placeholder="Pesquisar...">
+    </form>
+
+    <nav>
+        <a href="{{ url_for('inicio') }}" class="{{ 'ativo' if request.endpoint == 'inicio' }}"><span class="simbolo">&pi;</span> Página inicial</a>
+        <a href="{{ url_for('conteudos') }}" class="{{ 'ativo' if request.endpoint == 'conteudos' }}"><span class="simbolo">&Sigma;</span> Conteúdos Olímpicos</a>
+        <a href="{{ url_for('simulados') }}" class="{{ 'ativo' if request.endpoint == 'simulados' }}"><span class="simbolo">&int;</span> Simulados</a>
+        <a href="{{ url_for('exercicios') }}" class="{{ 'ativo' if request.endpoint == 'exercicios' }}"><span class="simbolo">&radic;</span> Exercícios</a>
+    </nav>
+</aside>
 
 <main class="conteudo-principal">
 {% block conteudo %}{% endblock %}
