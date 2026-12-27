@@ -58,19 +58,50 @@ Reagrupando todos os termos em um único somatório de \(k = 0\) até \(n+1\), c
 $$\frac{d^{n+1}}{dx^{n+1}}(f(x)g(x))=\sum _{k=0}^{n+1}{n+1 \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))$$</p>
       <p class="qed">&#9633;</p>
     </div> 
-    <p>Vejamos dois exemplos abaixo:</p> 
+    <p>Vejamos um exemplo abaixo:</p> 
 </div> 
 
 <div class="borda3">
-    <h3 class="diminution"><b>(HMMT-Harvard-MIT Mathematics Tournament)</b> </h3>
-    <p> Qual é o valor da \(99ª\) derivada de \(f(x) = x\cos x\) em \(x = 0\)?</p>
-    <h3 class="diminution"><b>SOLUÇÃO</b> </h3>
-    <p>Seja \(f(x) = x\) e \(g(x) = \cos x\). Pela Regra de Leibniz, temos:</p>
-        <p>$$\frac{d^n}{dx^n}(f(x)g(x)) = \sum_{k=0}^n \binom{n}{k} \frac{d^{n-k}}{dx^{n-k}}(f(x)) \frac{d^k}{dx^k}(g(x)) \implies$$  $$\implies \frac{d^{99}}{dx^{99}}(f(x)g(x)) = \sum_{k=0}^{99} \binom{99}{k} \frac{d^{99-k}}{dx^{99-k}}(f(x)) \frac{d^k}{dx^k}(g(x))$$</p>
-    <p>A partir de n-k=2 todos os termos serão nulos, pois a partir de \(\frac{d^2}{dx^2} f(x)\)= 0. Dessa forma, vale que  </p>
-    <p> $$\frac{d^{99}}{dx^{99}}(f(x)g(x)) = \sum_{k=0}^{99} \binom{99}{k} \frac{d^{99-k}}{dx^{99-k}}(f(x)) \frac{d^k}{dx^k}g(x)$$ $$\implies \frac{d^{99}}{dx^{99}}(f(x)g(x)) = x (cos x)^{(n)}+n(cos x)^{(n-1)}\implies $$ $$\implies\frac{d^{99}}{dx^{99}}(f(0)g(0))= 0 \cdot (\cos 0)^{(99)} + 99 \cdot 1 \cdot (\cos 0)^{(98)} = -99$$</p>
-</div>
+    <h3 class="diminution"><b>(HMMT - Harvard-MIT Mathematics Tournament)</b></h3>
+    <p>Qual é o valor da \(99\)ª derivada de \(f(x) = x\cos x\) em \(x = 0\)?</p>
 
+    <h3 class="diminution"><b>SOLUÇÃO</b></h3>
+    <p>Inicialmente, a \(n\)-ésima derivada do produto de duas funções \(u(x)\) e \(v(x)\) é dada pela <b>Regra de Leibniz</b>:</p>
+    $$(u \cdot v)^{(n)} = \sum_{k=0}^{n} \binom{n}{k} u^{(k)} \cdot v^{(n-k)}$$
+
+    <p>Para \(f(x) = x\cos x\) e \(n = 99\), sejam \(u(x) = x\) e \(v(x) = \cos x\). Calculando as derivadas de \(u(x)\):</p>
+    $$u^{(0)}(x) = x$$
+    $$u^{(1)}(x) = 1$$
+    $$u^{(k)}(x) = 0 \quad \text{para todo } k \geq 2$$
+
+    <p>Como todos os termos com \(k \geq 2\) se anulam, o somatório se reduz apenas aos termos \(k = 0\) e \(k = 1\):</p>
+    $$f^{(99)}(x) = \binom{99}{0} x \cdot (\cos x)^{(99)} + \binom{99}{1} (1) \cdot (\cos x)^{(98)}$$
+
+    <p>Avaliando em \(x = 0\) (note que \(\binom{99}{1} = 99\)):</p>
+    $$f^{(99)}(0) = 1 \cdot (0) \cdot (\cos x)^{(99)}\Big|_{x=0} + 99 \cdot (1) \cdot (\cos x)^{(98)}\Big|_{x=0} = 99 \cdot (\cos x)^{(98)}\Big|_{x=0}$$
+
+    <p>Em uma segunda análise, as derivadas de \(\cos x\) seguem um ciclo de comprimento 4, como mostra a tabela abaixo:</p>
+    <div class="table1">
+        <table>
+            <tr>
+                <th>Ordem da derivada \((n)\)</th>
+                <th>Resto de \(n \div 4\)</th>
+                <th>Derivada \((\cos x)^{(n)}\)</th>
+                <th>Valor em \(x = 0\)</th>
+            </tr>
+            <tr><th>\(0, 4, 8, 12, \dots\)</th><th>\(0\)</th><th>\(\cos x\)</th><th>\(1\)</th></tr>
+            <tr><th>\(1, 5, 9, 13, \dots\)</th><th>\(1\)</th><th>\(-\sin x\)</th><th>\(0\)</th></tr>
+            <tr><th>\(2, 6, 10, 14, \dots\)</th><th>\(2\)</th><th>\(-\cos x\)</th><th>\(-1\)</th></tr>
+            <tr><th>\(3, 7, 11, 15, \dots\)</th><th>\(3\)</th><th>\(\sin x\)</th><th>\(0\)</th></tr>
+        </table>
+    </div>
+
+    <p>Como \(98 = 4 \cdot 24 + 2\), a \(98^{ª}\) derivada coincide com a \(2^{º}\) derivada:</p>
+    $$(\cos x)^{(98)} = -\cos x$$
+
+    <p>Avaliando em \(x = 0\), obtemos \(-\cos(0) = -1\). Substituindo na expressão:</p>
+    $$f^{(99)}(0) = 99 \cdot (-1) = \boxed{-99}$$
+</div>
 
 </article>
 {% endblock %}
