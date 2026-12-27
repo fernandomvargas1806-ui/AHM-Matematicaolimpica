@@ -361,3 +361,16 @@ body { padding-top: 56px; transition: padding-left 0.25s; }
 @media (max-width: 700px) {
   .container-foto { order: 2; }
 }
+
+/* tópicos com o mesmo estilo dos cartões */
+.topicos { list-style: none; padding: 0; }
+.topicos li { margin-bottom: 10px; }
+.topicos a {
+  display: block;
+  padding: 14px 16px;
+  border: 2px solid orange;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+}
+.topicos a:hover { background: orange; color: black; }

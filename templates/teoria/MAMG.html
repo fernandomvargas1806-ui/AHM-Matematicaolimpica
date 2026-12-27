@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<style>
+  .borda4{text-align:center; background: black; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px;}
+  .teoria { max-width: 900px; margin: 30px auto; padding: 20px; background: black; color: #e0e0e0;
+            border-radius: 12px; font-family: "Urbanist", sans-serif; line-height: 1.7; }
+  .teoria h3, .teoria h4 { color: orange; margin: 0 0 10px; }
+  .teoria p { margin: 0 0 15px; }
+  .teoria .borda2 { background: orangered; color: white; border: 6px solid orange; border-radius: 10px; padding: 14px; margin: 20px; }
+  .teoria .borda3 { border: 6px solid orange; border-radius: 10px; padding: 16px; margin: 20px; text-align: justify; }
+  .teoria .table1 { overflow-x: auto; margin: 20px 0; }
+  .teoria table { margin: 0 auto; border-collapse: collapse; min-width: 50%; }
+  .teoria th { border: 1px solid orange; padding: 8px 16px; }
+  .teoria p { text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5; }
+  .teoria h3, .teoria h4 { margin: 10px 0 6px; }
+  .teoria .borda2, .teoria .borda3 { margin: 12px 0; }
+  .teoria .table1 { margin: 8px 0; }
+  .teoria mjx-container[display="true"] { margin: 6px 0 !important; text-indent: 0; }
+  .teoria th { text-indent: 0; padding: 4px 16px; }
+  .teoria .qed { text-align: right; font-size: 24px; margin: 0; }
+</style>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<article class="teoria">
+
+<div style="margin: 20px;">
+    <h3 class="borda4" style="font-size: 20px">DESIGUALDADE DAS MÉDIAS (MA-MG)</h3>
+    <p>A desigualdade entre a média aritmética (MA) e a média geométrica (MG) é uma das ferramentas mais usadas em olimpíadas. Ela compara a soma de números não negativos com o produto deles.</p>
+
+<div class="borda3">
+    <h4>Teorema</h4>
+    <p>Sejam \(x_1, x_2, \dots, x_n\) números reais não negativos. Então</p>
+    $$\frac{x_1+x_2+\cdots+x_n}{n} \geq \sqrt[n]{x_1 x_2 \cdots x_n}$$
+    <p>com igualdade se, e somente se, \(x_1 = x_2 = \cdots = x_n\).</p>
+</div>
+
+<div class="borda3">
+    <h4>Demonstração (indução de Cauchy)</h4>
+    <p><b>(i) Caso \(n = 2\).</b> Como todo quadrado é não negativo,</p>
+    $$\left(\sqrt{x_1}-\sqrt{x_2}\right)^2 \geq 0 \implies x_1 - 2\sqrt{x_1x_2} + x_2 \geq 0 \implies \frac{x_1+x_2}{2} \geq \sqrt{x_1x_2}$$
+    <p>A igualdade ocorre apenas quando \(x_1 = x_2\).</p>
+
+    <p><b>(ii) De \(n\) para \(2n\).</b> Suponha o teorema válido para \(n\) números e considere \(x_1, \dots, x_{2n}\). Sejam</p>
+    $$A = \frac{x_1+\cdots+x_n}{n}, \qquad B = \frac{x_{n+1}+\cdots+x_{2n}}{n}$$
+    <p>Aplicando a hipótese a cada metade e depois o caso de dois números:</p>
+    $$\frac{x_1+\cdots+x_{2n}}{2n} = \frac{A+B}{2} \geq \sqrt{AB} \geq \sqrt{\sqrt[n]{x_1\cdots x_n}\,\sqrt[n]{x_{n+1}\cdots x_{2n}}} = \sqrt[2n]{x_1 \cdots x_{2n}}$$
+    <p>Logo, o teorema vale para todas as potências de 2.</p>
+
+    <p><b>(iii) De \(n\) para \(n-1\).</b> Suponha o teorema válido para \(n \geq 3\) números. Dados \(x_1, \dots, x_{n-1}\), seja</p>
+    $$A = \frac{x_1+\cdots+x_{n-1}}{n-1}$$
+    <p>Se \(A = 0\), todos os números são nulos e não há o que provar. Se \(A \gt 0\), aplicamos o teorema aos \(n\) números \(x_1, \dots, x_{n-1}, A\):</p>
+    $$A = \frac{x_1+\cdots+x_{n-1}+A}{n} \geq \sqrt[n]{x_1 \cdots x_{n-1} \cdot A}$$
+    <p>Elevando à potência \(n\) e dividindo por \(A\):</p>
+    $$A^{n-1} \geq x_1 \cdots x_{n-1} \implies A \geq \sqrt[n-1]{x_1\cdots x_{n-1}}$$
+    <p>Por (ii), o teorema vale para números arbitrariamente grandes de variáveis. Por (iii), ele desce até qualquer \(n \geq 2\). As condições de igualdade se preservam em cada passo, e o caso \(n=1\) é imediato.</p>
+    <p class="qed">&#9633;</p>
+</div>
+
+    <p>Vejamos dois exemplos:</p>
+</div>
+
+<div class="borda3">
+    <h3><b>EXEMPLO 1 (Clássico)</b></h3>
+    <p>Sejam \(a, b, c\) números reais não negativos. Prove que</p>
+    $$(a+b)(b+c)(c+a) \geq 8abc$$
+    <h3><b>SOLUÇÃO</b></h3>
+    <p>Pela MA-MG com dois números,</p>
+    $$a+b \geq 2\sqrt{ab}, \qquad b+c \geq 2\sqrt{bc}, \qquad c+a \geq 2\sqrt{ca}$$
+    <p>Como todos os lados são não negativos, podemos multiplicar as três desigualdades:</p>
+    $$(a+b)(b+c)(c+a) \geq 8\sqrt{a^2b^2c^2} = 8abc$$
+    <p>A igualdade ocorre quando \(a=b=c\) ou quando dois dos três números são nulos.</p>
+    <p class="qed">&#9633;</p>
+</div>
+
+<div class="borda3">
+    <h3><b>EXEMPLO 2 (IMO 2012)</b></h3>
+    <p>Seja \(n \geq 3\) um inteiro e sejam \(a_2, a_3, \dots, a_n\) reais positivos tais que \(a_2 a_3 \cdots a_n = 1\). Prove que</p>
+    $$(1+a_2)^2 (1+a_3)^3 \cdots (1+a_n)^n \gt n^n$$
+    <h3><b>SOLUÇÃO</b></h3>
+    <p>A ideia é dividir o número 1 em \(k-1\) parcelas iguais. Para cada \(k\), aplicamos a MA-MG aos \(k\) números formados por \(a_k\) e \(k-1\) cópias de \(\frac{1}{k-1}\):</p>
+    $$1 + a_k = a_k + \underbrace{\frac{1}{k-1} + \cdots + \frac{1}{k-1}}_{k-1 \text{ vezes}} \geq k \sqrt[k]{\frac{a_k}{(k-1)^{k-1}}}$$
+    <p>Elevando à potência \(k\):</p>
+    $$(1+a_k)^k \geq \frac{k^k}{(k-1)^{k-1}}\, a_k$$
+    <p>Multiplicando de \(k=2\) até \(n\), as frações se cancelam em cadeia:</p>
+    $$\prod_{k=2}^{n} (1+a_k)^k \geq \frac{2^2}{1^1} \cdot \frac{3^3}{2^2} \cdots \frac{n^n}{(n-1)^{n-1}} \cdot a_2 a_3 \cdots a_n = n^n$$
+    <p>Para haver igualdade, seria necessário \(a_k = \frac{1}{k-1}\) para todo \(k\). Então \(a_2 \cdots a_n = \frac{1}{(n-1)!} \lt 1\), pois \(n \geq 3\), o que contradiz a hipótese. Portanto, a desigualdade é estrita.</p>
+    <p class="qed">&#9633;</p>
+</div>
+
+</article>
+{% endblock %}
