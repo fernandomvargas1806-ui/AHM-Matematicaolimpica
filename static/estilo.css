@@ -356,3 +356,8 @@ body { padding-top: 56px; transition: padding-left 0.25s; }
 .lateral nav a:hover .simbolo { color: orange; }
 .lateral nav a.ativo, .lateral nav a.ativo:hover { background: orange; color: black; }
 .lateral nav a.ativo .simbolo, .lateral nav a.ativo:hover .simbolo { color: black; }
+
+/* celular: texto primeiro, fotos depois */
+@media (max-width: 700px) {
+  .container-foto { order: 2; }
+}
