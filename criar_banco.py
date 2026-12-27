@@ -10,6 +10,7 @@ MATERIAIS = [
     ("Álgebra", "Cálculo", "limites e continuidade", "Teoria", "/teoria/limites"),
     ("Álgebra", "Desigualdades", "Desigualdade das Médias", "Teoria", "/teoria/MAMG"),
     ("Álgebra", "Desigualdades", "Lista de exercícios MA-MG", "Lista", "/static/listas/Desigualdade MA-MG  Lista de Exercícios e Soluções.pdf"),
+    ("Álgebra", "Desigualdades", "Lista de exercícios MA-MG", "Lista", "static/listas/lista-contagem-dupla.pdf"),
 ]
 
 con = sqlite3.connect(Path(__file__).with_name("banco.db"))
