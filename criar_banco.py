@@ -8,7 +8,8 @@ MATERIAIS = [
     ("Combinatória", "Contagem dupla", "Teoria de contagem dupla", "Teoria", "/teoria/contagemdupla"),
     ("Álgebra", "Cálculo", "REGRA DE LEIBNIZ", "Teoria", "/teoria/RL"),
     ("Álgebra", "Cálculo", "limites e continuidade", "Teoria", "/teoria/limites"),
-     ("Álgebra", "Desigualdades", "Desigualdade das Médias", "Teoria", "/teoria/MAMG")
+    ("Álgebra", "Desigualdades", "Desigualdade das Médias", "Teoria", "/teoria/MAMG"),
+    ("Álgebra", "Desigualdades", "Lista de exercícios MA-MG", "Lista", "/static/listas/Desigualdade MA-MG  Lista de Exercícios e Soluções.pdf"),
 ]
 
 con = sqlite3.connect(Path(__file__).with_name("banco.db"))
