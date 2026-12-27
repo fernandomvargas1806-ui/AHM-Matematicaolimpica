@@ -32,32 +32,36 @@
     <p style="text-align: justify; text-indent: 1.5em; margin: 0 0 6px; line-height: 1.5;font-size: 16px">A regra de Leibniz é uma fórmula utilizada no cálculo diferencial para encontrar a derivada de um produto de funções de ordem \(n\). Sua definição é dada por:</p>
     
 <div class="borda3">
-    <h4>Teorema:</h4>
-    <p>Sejam \(f\) e \(g\) funções diferenciáveis. A regra de Leibniz afirma que:</p>
-    <p >$$\frac{d^n}{dx^n}(f(x)g(x)) = \sum_{k=0}^n \binom{n}{k} \frac{d^{n-k}}{dx^{n-k}}(f(x)) \frac{d^k}{dx^k}(g(x))$$</p>
-    <p>isto é, a derivada de ordem \(n\) do produto de duas funções é a soma dos produtos das derivadas de ordem \(k\) e \(n-k\) dessas funções.</p>
-    <h4>Demonstração:</h4>
-    <p>Por indução finita, vale que:</p>
-    <p >(i) Caso base: Se n=1, então $$\frac{d}{dx}(f(x)g(x)) = f'(x)g(x) + f(x)g'(x)$$</p>
-    <p >(ii) Hipótese de indução: Supomos que a fórmula seja verdadeira para um inteiro \(n \geq 1\) qualquer:
-    $$\frac{d^{n}}{dx^{n}}(f(x)g(x))=\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))$$</p>
-    <p>(iii)Passo de indução: </p>
-    <p>Derivando ambos os lados da hipótese de indução em relação a \(x\):
-$$\frac{d^{n+1}}{dx^{n+1}}(f(x)g(x))=\frac{d}{dx}\left[\frac{d^{n}}{dx^{n}}(f(x)g(x))\right]=\frac{d}{dx}\left[\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))\right]$$
-Pela linearidade da derivada e pela regra do produto aplicada a cada termo do somatório:
-$$=\sum _{k=0}^{n}{n \choose k}\left[\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k+1}}{dx^{k+1}}(g(x))\right]$$
-Separamos em dois somatórios distintos:
-$$=\sum _{k=0}^{n}{n \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\sum _{k=0}^{n}{n \choose k}\frac{d^{n-k}}{dx^{n-k}}(f(x))\frac{d^{k+1}}{dx^{k+1}}(g(x))$$
-No segundo somatório, fazemos a mudança de índice \(j = k + 1\) (logo, \(k = j - 1\), e quando \(k\) vai de \(0\) a \(n\), \(j\) vai de \(1\) a \(n+1\)):
-$$=\sum _{k=0}^{n}{n \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+\sum _{j=1}^{n+1}{n \choose j-1}\frac{d^{n+1-j}}{dx^{n+1-j}}(f(x))\frac{d^{j}}{dx^{j}}(g(x))$$
-Renomeando o índice mudo \(j\) de volta para \(k\) no segundo somatório e isolando os termos extremos (\(k = 0\) no primeiro e \(k = n+1\) no segundo):
-$$={n \choose 0}\frac{d^{n+1}}{dx^{n+1}}(f(x))g(x)+\sum _{k=1}^{n}\left[{n \choose k}+{n \choose k-1}\right]\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+{n \choose n}f(x)\frac{d^{n+1}}{dx^{n+1}}(g(x))$$
-Aplicamos a Relação de Stifel \(\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}\) e usamos o fato de que \(\binom{n}{0} = \binom{n+1}{0} = 1\) e \(\binom{n}{n} = \binom{n+1}{n+1} = 1\):
-$${n+1 \choose 0}\frac{d^{n+1}}{dx^{n+1}}(f(x))\frac{d^{0}}{dx^{0}}(g(x))+\sum _{k=1}^{n}{n+1 \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))+{n+1 \choose n+1}\frac{d^{0}}{dx^{0}}(f(x))\frac{d^{n+1}}{dx^{n+1}}(g(x))$$
-Reagrupando todos os termos em um único somatório de \(k = 0\) até \(n+1\), concluímos a demonstração:
-$$\frac{d^{n+1}}{dx^{n+1}}(f(x)g(x))=\sum _{k=0}^{n+1}{n+1 \choose k}\frac{d^{n+1-k}}{dx^{n+1-k}}(f(x))\frac{d^{k}}{dx^{k}}(g(x))$$</p>
-      <p class="qed">&#9633;</p>
-    </div> 
+    <h4>Teorema (Regra de Leibniz)</h4>
+    <p>Se \(u\) e \(v\) são funções \(n\) vezes deriváveis, então</p>
+    $$(uv)^{(n)} = \sum_{k=0}^{n} \binom{n}{k} u^{(k)} v^{(n-k)}$$
+
+    <h4>Demonstração</h4>
+    <p>Faremos indução em \(n \geq 1\).</p>
+
+    <p><b>Caso base.</b> Para \(n = 1\), a regra do produto fornece</p>
+    $$(uv)' = uv' + u'v = \binom{1}{0} u^{(0)} v^{(1)} + \binom{1}{1} u^{(1)} v^{(0)}$$
+
+    <p><b>Hipótese de indução.</b> Suponha que a fórmula valha para certo \(n \geq 1\) e que \(u\) e \(v\) sejam \(n+1\) vezes deriváveis.</p>
+
+    <p><b>Passo indutivo.</b> Derivando a hipótese e aplicando a regra do produto a cada termo:</p>
+    $$(uv)^{(n+1)} = \sum_{k=0}^{n} \binom{n}{k} u^{(k+1)} v^{(n-k)} + \sum_{k=0}^{n} \binom{n}{k} u^{(k)} v^{(n+1-k)}$$
+
+    <p>No primeiro somatório, trocamos o índice \(k+1\) por \(k\):</p>
+    $$(uv)^{(n+1)} = \sum_{k=1}^{n+1} \binom{n}{k-1} u^{(k)} v^{(n+1-k)} + \sum_{k=0}^{n} \binom{n}{k} u^{(k)} v^{(n+1-k)}$$
+
+    <p>Separando o termo \(k = n+1\) do primeiro somatório e o termo \(k = 0\) do segundo:</p>
+    $$(uv)^{(n+1)} = u v^{(n+1)} + \sum_{k=1}^{n} \left[\binom{n}{k-1} + \binom{n}{k}\right] u^{(k)} v^{(n+1-k)} + u^{(n+1)} v$$
+
+    <p>Pela Relação de Stifel,</p>
+    $$\binom{n}{k-1} + \binom{n}{k} = \binom{n+1}{k}$$
+
+    <p>Como \(\binom{n+1}{0} = \binom{n+1}{n+1} = 1\), os três pedaços se juntam em um único somatório:</p>
+    $$(uv)^{(n+1)} = \sum_{k=0}^{n+1} \binom{n+1}{k} u^{(k)} v^{(n+1-k)}$$
+
+    <p>Logo, a fórmula vale para \(n+1\) e, pelo princípio da indução finita, para todo \(n \geq 1\).</p>
+    <p class="qed">&#9633;</p>
+</div>
     <p>Vejamos um exemplo abaixo:</p> 
 </div> 
 
