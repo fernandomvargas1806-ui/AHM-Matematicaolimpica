@@ -7,11 +7,10 @@
          <section class="secao-cont">   
              <h2 class="titlecont">ÁLGEBRA</h2>
              <div class="containercont">  
-                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM" class="fotologocont">
+                <img src="{{ url_for('static', filename='Algebra.png') }}" alt="Logo da Academia AHM" class="fotologocont">
             </div>
          </section>
          <hr color="orange">
-           <p>Nesta seção você encontrará os seguintes conteúdos:</p>
            <ul class="topicos">
              {% for t in topicos.get("Álgebra", []) %}
                <li><a href="{{ url_for('topico', nome=t) }}">{{ t }}</a></li>
@@ -24,11 +23,10 @@
          <section class="secao-cont">   
              <h2 class="titlecont">COMBINATÓRIA</h2>
              <div class="containercont">  
-                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM" class="fotologocont">
+                <img src="{{ url_for('static', filename='combinatória.png') }}" alt="Logo da Academia AHM" class="fotologocont">
             </div>
            </section>
            <hr color="orange">
-           <p>Nesta seção você encontrará os seguintes conteúdos:</p>
            <ul class="topicos">
              {% for t in topicos.get("Combinatória", []) %}
                <li><a href="{{ url_for('topico', nome=t) }}">{{ t }}</a></li>
@@ -41,11 +39,10 @@
          <section class="secao-cont">   
              <h2 class="titlecont">TEORIA DOS NÚMEROS</h2>
              <div class="containercont">  
-                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM" class="fotologocont">
+                <img src="{{ url_for('static', filename='TN.png') }}" alt="Logo da Academia AHM" class="fotologocont">
             </div>
            </section>
            <hr color="orange">
-           <p>Nesta seção você encontrará os seguintes conteúdos:</p>
            <ul class="topicos">
              {% for t in topicos.get("Teoria dos Números", []) %}
                <li><a href="{{ url_for('topico', nome=t) }}">{{ t }}</a></li>
@@ -58,11 +55,10 @@
          <section class="secao-cont">   
              <h2 class="titlecont">GEOMETRIA</h2>
              <div class="containercont">  
-                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo da Academia AHM" class="fotologocont">
+                <img src="{{ url_for('static', filename='geometria.png') }}" alt="Logo da Academia AHM" class="fotologocont">
             </div>
            </section>  
            <hr color="orange">
-           <p>Nesta seção você encontrará os seguintes conteúdos</p>
            <ul class="topicos">
              {% for t in topicos.get("Geometria", []) %}
                <li><a href="{{ url_for('topico', nome=t) }}">{{ t }}</a></li>
